@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A modern Kanban task management dashboard.">
+    <title>TaskFlow | Kanban Board</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <span>Task</span>Flow.
+            </div>
+
+            <nav class="sidebar-nav">
+                <p class="nav-heading">WORKSPACE</p>
+
+                <a href="#" class="nav-link active">
+                    <span>▦</span> My Board
+                </a>
+
+                <a href="#" class="nav-link">
+                    <span>◷</span> Activity
+                </a>
+
+                <a href="#" class="nav-link">
+                    <span>⚙</span> Settings
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <p>Personal Workspace</p>
+                <span>Free Plan</span>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Header -->
+            <header class="topbar">
+                <div>
+                    <p class="welcome-text">WORKSPACE / MY BOARD</p>
+                    <h1>My Tasks</h1>
+                    <p class="subtitle">
+                        Organize your work and get things done.
+                    </p>
+                </div>
+
+                <button class="add-task-btn" id="addTaskBtn">
+                    + Add Task
+                </button>
+            </header>
+
+            <!-- Search and Filters -->
+            <section class="toolbar">
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="Search tasks..."
+                    aria-label="Search tasks"
+                >
+
+                <select id="priorityFilter" aria-label="Filter by priority">
+                    <option value="all">All Priorities</option>
+                    <option value="high">High Priority</option>
+                    <option value="medium">Medium Priority</option>
+                    <option value="low">Low Priority</option>
+                </select>
+            </section>
+
+            <!-- Kanban Board -->
+            <section class="kanban-board">
+
+                <!-- To Do -->
+                <div class="kanban-column" data-status="todo">
+                    <div class="column-header">
+                        <h2>To Do</h2>
+                        <span class="task-count" id="todoCount">0</span>
+                    </div>
+
+                    <div class="task-list" id="todoList">
+                    </div>
+                </div>
+
+                <!-- In Progress -->
+                <div class="kanban-column" data-status="progress">
+                    <div class="column-header">
+                        <h2>In Progress</h2>
+                        <span class="task-count" id="progressCount">0</span>
+                    </div>
+
+                    <div class="task-list" id="progressList">
+                    </div>
+                </div>
+
+                <!-- Completed -->
+                <div class="kanban-column" data-status="completed">
+                    <div class="column-header">
+                        <h2>Completed</h2>
+                        <span class="task-count" id="completedCount">0</span>
+                    </div>
+
+                    <div class="task-list" id="completedList">
+                    </div>
+                </div>
+
+            </section>
+
+        </main>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+</html>
